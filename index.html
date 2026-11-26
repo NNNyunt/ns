@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Nyunt Nyunt Swe, Quantity Surveyor specialising in MEP and ELV projects.">
+  <title>Nyunt Nyunt Swe | Quantity Surveyor Portfolio</title>
+  <style>
+    :root {
+      --navy: #082f57;
+      --blue: #075c9c;
+      --teal: #0b9c9a;
+      --ink: #203247;
+      --muted: #64748b;
+      --paper: #f4f7fb;
+      --white: #fff;
+      --line: #dce5ee;
+      --shadow: 0 14px 35px rgba(7, 38, 70, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink);
+      background: var(--paper); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: auto; }
+    header {
+      background: linear-gradient(120deg, #062747, #0a4779);
+      color: white; padding: 18px 0; position: sticky; top: 0; z-index: 10;
+      box-shadow: 0 4px 18px rgba(0,0,0,.12);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .5px; }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: .93rem; }
+    nav a { color: #e9f3ff; }
+    nav a:hover { color: #72e1dc; }
+    .hero {
+      color: white; padding: 92px 0 82px;
+      background: radial-gradient(circle at 85% 20%, rgba(15,157,154,.35), transparent 30%),
+                  linear-gradient(125deg, #082b4d, #075a91);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr .8fr; gap: 45px; align-items: center; }
+    .eyebrow { color: #79e0db; text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; font-weight: 700; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.05; margin: 14px 0; }
+    .hero h2 { font-size: clamp(1.15rem, 2.4vw, 1.65rem); font-weight: 500; color: #d9eaff; margin: 0 0 20px; }
+    .hero p { max-width: 690px; color: #e1edf8; font-size: 1.05rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-block; padding: 12px 19px; border-radius: 7px; font-weight: 700; }
+    .btn-primary { background: #10aaa5; color: white; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.65); color: white; }
+    .hero-card {
+      border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.09);
+      padding: 25px; border-radius: 16px; backdrop-filter: blur(8px);
+    }
+    .hero-card strong { display: block; font-size: 2rem; color: #7ce3dd; }
+    .hero-card span { color: #e4eff9; font-size: .93rem; }
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-head .eyebrow { color: var(--teal); }
+    h2.section-title { font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--navy); margin: 5px 0 8px; }
+    .lead { color: var(--muted); max-width: 760px; margin: 0; }
+    .about-grid, .two-col { display: grid; grid-template-columns: 1.2fr .8fr; gap: 25px; }
+    .panel, .skill, .job, .project-card, .contact-card {
+      background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+    }
+    .panel { padding: 28px; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+    .fact { padding: 14px; background: #f1f7fb; border-radius: 9px; }
+    .fact small { color: var(--muted); display: block; }
+    .fact b { color: var(--navy); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .skill { padding: 18px; font-weight: 700; color: var(--navy); }
+    .skill span { display: block; color: var(--muted); font-size: .88rem; font-weight: 400; margin-top: 4px; }
+    .timeline { display: grid; gap: 17px; }
+    .job { padding: 24px; border-left: 5px solid var(--teal); }
+    .job-top { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .job h3 { color: var(--navy); margin: 0; }
+    .job .meta { color: var(--teal); font-weight: 700; }
+    .job p { margin: 5px 0 10px; color: var(--muted); }
+    ul { padding-left: 20px; margin-bottom: 0; }
+    li { margin: 5px 0; }
+    .projects { background: #eaf1f7; }
+    .project-card { overflow: hidden; }
+    .project-card img { width: 100%; display: block; object-fit: cover; }
+    .project-info { padding: 20px; }
+    .project-info h3 { margin: 0 0 6px; color: var(--navy); }
+    .project-info p { color: var(--muted); margin: 0; }
+    .gallery-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; margin: 25px 0 18px; }
+    .upload-label {
+      display: inline-block; cursor: pointer; background: var(--navy); color: white;
+      padding: 11px 16px; border-radius: 7px; font-weight: 700;
+    }
+    #photoInput { display: none; }
+    .hint { color: var(--muted); font-size: .9rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .photo { position: relative; overflow: hidden; background: white; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .photo img { width: 100%; height: 230px; object-fit: cover; display: block; }
+    .photo .caption { padding: 11px 13px; font-size: .9rem; color: var(--navy); font-weight: 700; }
+    .remove-photo {
+      position: absolute; top: 9px; right: 9px; border: 0; border-radius: 50%;
+      width: 32px; height: 32px; cursor: pointer; background: rgba(4,25,44,.82); color: white; font-size: 18px;
+    }
+    .education { padding: 22px; background: white; border-radius: 12px; border: 1px solid var(--line); }
+    .education h3 { margin: 0; color: var(--navy); }
+    .education p { margin: 5px 0 0; color: var(--muted); }
+    .contact { background: linear-gradient(120deg, #062747, #0a4779); color: white; }
+    .contact .section-title { color: white; }
+    .contact .lead { color: #d9e8f7; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 28px; }
+    .contact-card { padding: 19px; color: var(--navy); overflow-wrap: anywhere; }
+    .contact-card small { color: var(--muted); display: block; }
+    footer { text-align: center; padding: 22px; background: #041d34; color: #d4e1ed; font-size: .9rem; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid, .two-col { grid-template-columns: 1fr; }
+      .skills-grid, .gallery, .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { gap: 10px; }
+    }
+    @media (max-width: 520px) {
+      header { position: static; }
+      .nav { align-items: flex-start; flex-direction: column; }
+      nav { font-size: .84rem; }
+      section { padding: 55px 0; }
+      .skills-grid, .gallery, .contact-grid, .facts { grid-template-columns: 1fr; }
+      .photo img { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">NYS · PORTFOLIO</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+      <a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Professional Portfolio</div>
+        <h1>Nyunt Nyunt Swe</h1>
+        <h2>Quantity Surveyor · MEP &amp; ELV</h2>
+        <p>Quantity surveying and project coordination professional with over 10 years of experience in cost estimation, BOQ preparation, quantity take-offs, procurement, cost control, variation orders, payment claims and final accounts.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-outline" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <strong>10+ Years</strong><span>Professional experience</span>
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,.25);margin:18px 0">
+        <strong>MEP / ELV</strong><span>Quantity surveying · Cost estimation · Project coordination</span>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Introduction</div><h2 class="section-title">About Me</h2>
+        <p class="lead">A practical, detail-oriented professional focused on accurate project costing, effective procurement coordination and timely project delivery.</p></div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>I have experience across ELV, MEP and telecommunications projects, including reviewing drawings and specifications, preparing quantity take-offs and material schedules, obtaining supplier quotations, comparing costs and coordinating with clients, contractors, suppliers and project teams.</p>
+          <p>My technical knowledge includes AutoCAD 2D, Revit MEP and ERP systems. I value clear communication, teamwork, quality and cost control throughout the project lifecycle.</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0;color:var(--navy)">Professional Focus</h3>
+          <div class="facts">
+            <div class="fact"><small>Specialisation</small><b>MEP &amp; ELV</b></div>
+            <div class="fact"><small>Core discipline</small><b>Quantity Surveying</b></div>
+            <div class="fact"><small>Software</small><b>AutoCAD · Revit MEP</b></div>
+            <div class="fact"><small>Languages</small><b>Burmese · English · Chinese</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="background:#fff">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Capabilities</div><h2 class="section-title">Key Skills</h2></div>
+      <div class="skills-grid">
+        <div class="skill">Quantity Surveying<span>Quantity take-offs and measurement</span></div>
+        <div class="skill">Cost Estimation<span>Cost planning and cost calculations</span></div>
+        <div class="skill">BOQ Preparation<span>Bill of Quantities and material schedules</span></div>
+        <div class="skill">Variation Orders<span>VO assessment and documentation</span></div>
+        <div class="skill">Progress &amp; Payment Claims<span>Claims, certification and final accounts</span></div>
+        <div class="skill">Procurement<span>Supplier quotations and cost comparisons</span></div>
+        <div class="skill">MEP / ELV Coordination<span>Drawings, specifications and site coordination</span></div>
+        <div class="skill">AutoCAD 2D<span>Drawing review and drafting</span></div>
+        <div class="skill">Revit MEP &amp; ERP<span>Modelling essentials and ERP systems</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Career History</div><h2 class="section-title">Work Experience</h2></div>
+      <div class="timeline">
+        <article class="job">
+          <div class="job-top"><h3>Materials &amp; Procurement Coordinator</h3><span class="meta">Apr 2025 – Oct 2026</span></div>
+          <p>Suzuki Marine Megazip Co., Ltd. · Phuket, Thailand</p>
+          <ul>
+            <li>Coordinated receiving, storage and inventory records for boats, marine engines, spare parts and accessories.</li>
+            <li>Verified incoming materials against purchase orders and delivery documents.</li>
+            <li>Monitored stock movements, coordinated material requirements and followed up on quotations and deliveries.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-top"><h3>Project Quantity Surveyor</h3><span class="meta">May 2022 – Mar 2025</span></div>
+          <p>Grand Unique Co., Ltd. · Yangon, Myanmar</p>
+          <ul>
+            <li>Reviewed ELV drawings, specifications and site conditions to verify project requirements and quantities.</li>
+            <li>Prepared quantity take-offs, material schedules, procurement plans and project documentation.</li>
+            <li>Obtained and compared supplier and subcontractor quotations for tender submissions.</li>
+            <li>Coordinated with clients, project managers, contractors, suppliers and stakeholders.</li>
+            <li>Processed variation orders, payment claims, certifications and final account settlements.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-top"><h3>Project Coordinator</h3><span class="meta">Jun 2020 – Apr 2022</span></div>
+          <p>Siae Microelettronica Co., Ltd. · Yangon, Myanmar</p>
+          <ul>
+            <li>Coordinated telecommunications and network project schedules, resources and project documentation.</li>
+            <li>Worked with technical, procurement, logistics and project teams to coordinate materials and execution.</li>
+            <li>Prepared design approvals, inspection checklists, acceptance certificates and as-built documentation.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-top"><h3>Quantity Surveyor</h3><span class="meta">Oct 2012 – May 2020</span></div>
+          <p>Champac Co., Ltd. · Yangon, Myanmar</p>
+          <ul>
+            <li>Prepared drawings, material take-offs, cost estimates and project cost calculations for telecommunications, ELV and network projects.</li>
+            <li>Coordinated suppliers, technical teams and project stakeholders to support timely material delivery and project execution.</li>
+            <li>Monitored progress, quality, safety and resource utilisation, and prepared project handover documentation.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Selected Work</div><h2 class="section-title">Project Portfolio</h2>
+        <p class="lead">A selection of project and site-reference photographs. Add more images using the upload control below.</p></div>
+      <article class="project-card">
+        <img src="assets/marine-project-reference.png" alt="Marine vessel construction and fit-out project reference collage">
+        <div class="project-info">
+          <h3>Marine Vessel Construction &amp; Fit-Out</h3>
+          <p><b>Role:</b> Material Controller / Purchasing Coordinator<br>
+          <b>Scope:</b> Marine electrical, mechanical, equipment and vessel fit-out works.</p>
+        </div>
+      </article>
+
+      <div class="gallery-tools">
+        <div><h3 style="margin:0;color:var(--navy)">More Project Photos</h3><div class="hint">Select multiple JPG, PNG or WEBP images from your computer.</div></div>
+        <label class="upload-label" for="photoInput">＋ Add Photos</label>
+        <input id="photoInput" type="file" accept="image/*" multiple>
+      </div>
+      <div class="gallery" id="photoGallery" aria-live="polite"></div>
+      <p class="hint" id="galleryHint">Your selected photos appear here in this browser session. To publish them online, place the image files in the website's assets folder and add image cards to this page.</p>
+    </div>
+  </section>
+
+  <section id="education" style="background:#fff">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Academic Background</div><h2 class="section-title">Education &amp; Certifications</h2></div>
+      <div class="two-col">
+        <div class="education">
+          <h3>Bachelor of Engineering (Electronics)</h3>
+          <p>Technological University, Hinthada, Myanmar · 2007–2011</p>
+        </div>
+        <div class="education">
+          <h3>Professional Training &amp; Certifications</h3>
+          <p>AutoCAD 2D · Revit MEP Modelling Essentials · Fire Safety &amp; Fire Protection · Project Management · Occupational Safety and Health · Professional Certificate in Network Engineering</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Get In Touch</div><h2 class="section-title">Contact</h2>
+        <p class="lead">For Quantity Surveyor, MEP / ELV, Cost Estimation and project coordination opportunities, please get in touch.</p></div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:nawnyuntnyuntswe@gmail.com"><small>Email</small><b>nawnyuntnyuntswe@gmail.com</b></a>
+        <a class="contact-card" href="tel:+66804162922"><small>Phone</small><b>+66 80 416 2922</b></a>
+        <a class="contact-card" href="https://www.linkedin.com/in/nyunt-nyunt-swe-ec/" target="_blank" rel="noopener"><small>LinkedIn</small><b>View LinkedIn Profile ↗</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> Nyunt Nyunt Swe · Professional Portfolio</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const photoInput = document.getElementById("photoInput");
+  const gallery = document.getElementById("photoGallery");
+  const galleryHint = document.getElementById("galleryHint");
+
+  photoInput.addEventListener("change", function (event) {
+    const files = Array.from(event.target.files || []);
+    files.forEach(file => {
+      if (!file.type.startsWith("image/")) return;
+      const imageUrl = URL.createObjectURL(file);
+      const card = document.createElement("article");
+      card.className = "photo";
+
+      const img = document.createElement("img");
+      img.src = imageUrl;
+      img.alt = file.name;
+
+      const caption = document.createElement("div");
+      caption.className = "caption";
+      caption.textContent = file.name;
+
+      const remove = document.createElement("button");
+      remove.className = "remove-photo";
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Remove " + file.name);
+      remove.textContent = "×";
+      remove.addEventListener("click", () => {
+        URL.revokeObjectURL(imageUrl);
+        card.remove();
+      });
+
+      card.append(remove, img, caption);
+      gallery.appendChild(card);
+    });
+    if (gallery.children.length) {
+      galleryHint.textContent = "Photos are previewed locally and are not uploaded to a web server. Add the original image files to the assets folder before publishing the site.";
+    }
+    photoInput.value = "";
+  });
+</script>
+</body>
+</html>
